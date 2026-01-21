@@ -2,7 +2,7 @@
 
 namespace VIVOMEDIA\PartialRender\Fusion;
 
-use Neos\ContentRepository\Domain\Projection\Content\NodeInterface;
+use Neos\ContentRepository\Core\Projection\ContentGraph\Node;
 use Neos\Flow\Annotations as Flow;
 use Neos\Fusion\FusionObjects\AbstractFusionObject;
 
@@ -19,7 +19,7 @@ class RenderPartialKeyImplementation extends AbstractFusionObject
     protected $pathsCache;
 
     /**
-     * @return NodeInterface
+     * @return Node
      */
     protected function getNode()
     {
@@ -28,12 +28,10 @@ class RenderPartialKeyImplementation extends AbstractFusionObject
 
     public function evaluate()
     {
-        $nodeIdentifier = (string) $this->getNode()->getNodeAggregateIdentifier();
-
         $path = dirname($this->path, 1);  // Pop last element with "someKey<VIVOMEDIA.PartialRender:RenderPartialKey>"
 
         $value = [
-            'nodeIdentifier' => $nodeIdentifier,
+            'nodeIdentifier' => $this->getNode()->aggregateId->value,
             'renderPath' => $path,
         ];
 

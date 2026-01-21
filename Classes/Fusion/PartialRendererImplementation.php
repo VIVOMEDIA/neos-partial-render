@@ -2,7 +2,7 @@
 
 namespace VIVOMEDIA\PartialRender\Fusion;
 
-use Neos\ContentRepository\Domain\Model\NodeInterface;
+use Neos\ContentRepository\Core\Projection\ContentGraph\Node;
 use Neos\Flow\Annotations as Flow;
 use Neos\Fusion\FusionObjects\AbstractFusionObject;
 use Neos\Neos\View\FusionView;
@@ -20,7 +20,7 @@ class PartialRendererImplementation extends AbstractFusionObject
 
     public function evaluate()
     {
-        $this->view->setControllerContext($this->runtime->getControllerContext());
+        $this->view->assign('request', $this->runtime->fusionGlobals->get('request'));
         $node = $this->fusionValue('node');
         $path = $this->fusionValue('renderPath');
 
@@ -28,7 +28,7 @@ class PartialRendererImplementation extends AbstractFusionObject
             throw new \Exception(sprintf('Render path not given.'));
         }
 
-        if (!$node instanceof NodeInterface) {
+        if (!$node instanceof Node) {
             throw new \Exception(sprintf('Node not found.'));
         }
         $this->view->setFusionPath($path);
